@@ -362,16 +362,24 @@ window.CONTENT.en = {
       title: "Outside of work.",
       run: {
         title: "Paris, one run per monument.",
-        text: "Starting from Villejuif, I linked Paris’s monuments by running, one by one. Every run adds kilometers to the counter.",
+        text: "Starting from Villejuif, I linked Paris’s monuments by running, one by one. Pick a run to replay it in 3D.",
         start: "Villejuif",
-        /* km = approximate distance of the run (to be confirmed by Augustin) */
+        labels: {
+          distance: "Distance", pace: "Pace", time: "Time",
+          total: "km on the clock", all: "Replay all runs",
+          approx: "No screenshot for this one: route redrawn, distance estimated.",
+          source: "Figures from Strava. Routes redrawn on real streets; the exact start is hidden.",
+          loading: "Loading map…"
+        },
         runs: [
-          { to: "Pantheon", km: 12 },
-          { to: "Notre-Dame", km: 14 },
-          { to: "Louvre", km: 17 },
-          { to: "Eiffel Tower", km: 18 },
-          { to: "Arc de Triomphe", km: 23 },
-          { to: "Sacré-Cœur", km: 25 }
+          { id: "italie", to: "Place d’Italie", km: 10.03, pace: "5:15 /km", time: "52 min 37 s" },
+          { id: "notredame", to: "Notre-Dame", km: 13.55, pace: "5:15 /km", time: "1 h 11 min" },
+          { id: "pantheon", to: "Pantheon", km: 13.70, pace: "5:21 /km", time: "1 h 13 min",
+            photo: "images/runs/pantheon.jpg", photoAlt: "Augustin in front of the Pantheon at night", photoCaption: "Made it to the Pantheon, at night." },
+          { id: "louvre", to: "Louvre" },
+          { id: "eiffel", to: "Eiffel Tower", km: 23.64, pace: "6:09 /km", time: "2 h 25 min" },
+          { id: "sacrecoeur", to: "Sacré-Cœur" },
+          { id: "arc", to: "Arc de Triomphe" }
         ]
       },
       chips: [

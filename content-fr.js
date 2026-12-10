@@ -362,16 +362,25 @@ window.CONTENT.fr = {
       title: "En dehors du travail.",
       run: {
         title: "Paris, une course par monument.",
-        text: "Au départ de Villejuif, j’ai relié les monuments de Paris en courant, un par un. Chaque course ajoute des kilomètres au compteur.",
+        text: "Au départ de Villejuif, j’ai relié les monuments de Paris en courant, un par un. Choisissez une course pour la rejouer en 3D.",
         start: "Villejuif",
-        /* km = distance approximative de la course (à confirmer par Augustin) */
+        labels: {
+          distance: "Distance", pace: "Allure", time: "Temps",
+          total: "km au compteur", all: "Revoir toutes les courses",
+          approx: "Pas de capture pour celle-ci : tracé redessiné, distance estimée.",
+          source: "Chiffres issus de Strava. Tracés redessinés sur les rues réelles ; le départ exact est masqué.",
+          loading: "Chargement de la carte…"
+        },
+        /* km/pace/time = chiffres Strava réels. Sans km : distance estimée depuis le tracé redessiné. */
         runs: [
-          { to: "Panthéon", km: 12 },
-          { to: "Notre-Dame", km: 14 },
-          { to: "Louvre", km: 17 },
-          { to: "Tour Eiffel", km: 18 },
-          { to: "Arc de Triomphe", km: 23 },
-          { to: "Sacré-Cœur", km: 25 }
+          { id: "italie", to: "Place d’Italie", km: 10.03, pace: "5:15 /km", time: "52 min 37 s" },
+          { id: "notredame", to: "Notre-Dame", km: 13.55, pace: "5:15 /km", time: "1 h 11 min" },
+          { id: "pantheon", to: "Panthéon", km: 13.70, pace: "5:21 /km", time: "1 h 13 min",
+            photo: "images/runs/pantheon.jpg", photoAlt: "Augustin devant le Panthéon, de nuit", photoCaption: "Arrivée au Panthéon, de nuit." },
+          { id: "louvre", to: "Louvre" },
+          { id: "eiffel", to: "Tour Eiffel", km: 23.64, pace: "6:09 /km", time: "2 h 25 min" },
+          { id: "sacrecoeur", to: "Sacré-Cœur" },
+          { id: "arc", to: "Arc de Triomphe" }
         ]
       },
       chips: [

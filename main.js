@@ -1832,6 +1832,7 @@
   }
 
   function showStravaFinalState() {
+    if (window.RUNS3D) return;
     let totalKm = 0;
     for (let i = 0; i < runItems.length; i++) {
       const it = runItems[i];
@@ -1857,6 +1858,7 @@
   }
 
   function startStravaPlayback() {
+    if (window.RUNS3D) return;
     if (runItems.length === 0) return;
     if (reducedMotion) {
       showStravaFinalState();
@@ -1941,6 +1943,7 @@
   }
 
   function setupStravaObserver() {
+    if (window.RUNS3D) return;
     if (!runMapPanelEl || !('IntersectionObserver' in window)) return;
     if (runObserver) runObserver.disconnect();
 
@@ -1992,7 +1995,7 @@
 
     if (endOutsideTitleEl) endOutsideTitleEl.textContent = end.outside.title;
 
-    renderStravaMap(content);
+    if (!window.RUNS3D) renderStravaMap(content);
 
     if (endChipsEl) {
       let html = '';

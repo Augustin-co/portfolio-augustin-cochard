@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Gochi+Hand&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme-paper.css">
+  <link rel="stylesheet" href="runs3d.css">
 </head>
 <body class="state-hero">
 
@@ -220,44 +221,23 @@
       <section class="end-outside" aria-labelledby="end-outside-title">
         <h3 id="end-outside-title" class="end-subhead"></h3>
 
-        <div id="run-map-panel" class="run-map-panel">
-          <div class="run-map-canvas">
-            <svg id="run-map-svg" class="run-map-svg" viewBox="175 140 800 680" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-              <g id="run-map-bg"></g>
-              <g id="run-map-routes"></g>
-              <g id="run-map-pins"></g>
-              <g id="run-runner" class="run-runner">
-                <circle class="run-runner-halo" r="18"></circle>
-                <circle class="run-runner-dot" r="7.5"></circle>
-              </g>
-            </svg>
+        <div id="run-map-panel" class="run3d">
+          <div class="run3d-stage">
+            <div id="run3d-map" class="run3d-map" aria-label="Carte 3D des courses"></div>
+            <p id="run3d-loading" class="run3d-loading" aria-hidden="true"></p>
+            <div id="run3d-card" class="run3d-card" aria-live="polite"></div>
           </div>
-
-          <aside class="run-map-sidebar">
-            <div class="run-map-head">
-              <h4 id="run-title" class="run-title"></h4>
-              <p id="run-text" class="run-text"></p>
+          <aside class="run3d-side">
+            <h4 id="run3d-title" class="run3d-title"></h4>
+            <p id="run3d-text" class="run3d-text"></p>
+            <div class="run3d-counter">
+              <span id="run3d-counter-val" class="run3d-counter-val">0</span>
+              <span id="run3d-counter-unit" class="run3d-counter-unit"></span>
+              <span id="run3d-counter-label" class="run3d-counter-label"></span>
             </div>
-
-            <div id="run-counter" class="run-counter">
-              <div class="run-counter-main">
-                <span id="run-counter-val" class="run-counter-val">0</span>
-                <span id="run-counter-unit" class="run-counter-unit"></span>
-              </div>
-              <div class="run-counter-meta">
-                <span id="run-counter-label" class="run-counter-label"></span>
-                <span id="run-progress-count" class="run-progress-count">0/6</span>
-              </div>
-            </div>
-
-            <ul id="run-list" class="run-list"></ul>
-
-            <button type="button" id="run-replay-btn" class="run-replay-btn" aria-label="Replay">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2.5 8a5.5 5.5 0 1 1 1.6 3.9M2.5 11.5V8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span id="run-replay-label"></span>
-            </button>
+            <ol id="run3d-list" class="run3d-list"></ol>
+            <button type="button" id="run3d-play-all" class="run3d-play-all"></button>
+            <p id="run3d-source" class="run3d-source"></p>
           </aside>
         </div>
 
@@ -307,6 +287,8 @@
   <script src="content-fr.js" defer></script>
   <script src="content-en.js" defer></script>
   <script src="toppings.js" defer></script>
+  <script src="runs-routes.js" defer></script>
+  <script src="runs3d.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>
